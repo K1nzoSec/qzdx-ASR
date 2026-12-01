@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>语音转写</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-wrap" hidden>
+    <form id="loginForm" class="card login-card" novalidate>
+      <h1>语音转写</h1>
+      <p class="muted login-sub">请登录账号后使用</p>
+      <div id="loginNoUsers" class="login-warn" hidden>
+        尚未配置登录账号。请管理员在服务器终端执行：<br>
+        <code>npm run user -- set 用户名</code>
+      </div>
+      <label class="field">
+        <span>用户名</span>
+        <input id="loginUser" type="text" autocomplete="username" maxlength="32" required>
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input id="loginPass" type="password" autocomplete="current-password" maxlength="128" required>
+      </label>
+      <div id="loginError" class="login-error" hidden></div>
+      <button id="loginBtn" class="btn full" type="submit">登录</button>
+    </form>
+  </div>
+
+  <div id="appShell" hidden>
+  <header class="topbar">
+    <h1>语音转写</h1>
+    <span id="provider" class="badge"></span>
+    <div class="billing">
+      <button id="balance" class="link" type="button" title="点击刷新余额">余额 …</button>
+      <span id="spent" class="muted"></span>
+    </div>
+    <div id="userBox" class="user-box" hidden>
+      <span id="userName" class="muted"></span>
+      <button id="logoutBtn" class="ghost sm" type="button">退出</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main class="layout">
+    <aside class="side">
+      <section class="card">
+        <label id="drop" class="drop" for="file">
+          <input id="file" type="file" accept=".mp3,audio/mpeg" hidden>
+          <strong>拖入 MP3 文件</strong>
+          <span>或点击选择</span>
+          <small id="limit"></small>
+        </label>
+        <div class="row">
+          <label for="speakers">说话人数</label>
+          <select id="speakers">
+            <option value="">自动判断</option>
+            <option>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+        <div id="uploading" class="upload" hidden>
+          <div class="upload-name" id="upName"></div>
+          <div class="bar"><div id="upBar"></div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>历史任务</h2>
+        <ul id="jobs" class="jobs"></ul>
+        <p id="noJobs" class="muted">还没有任务</p>
+      </section>
+    </aside>
+
+    <section id="detail" class="card detail">
+      <div id="empty" class="empty">
+        <p>上传一个 MP3，转写结果会显示在这里。</p>
+        <p class="muted">转写结果会区分说话人，可以给说话人改名，并导出 TXT / SRT / JSON。</p>
+      </div>
+
+      <div id="view" hidden>
+        <div class="detail-head">
+          <div>
+            <h2 id="title"></h2>
+            <div id="meta" class="muted"></div>
+          </div>
+          <button id="del" class="ghost danger" type="button">删除</button>
+        </div>
+
+        <div id="status" class="status"></div>
+        <ul id="warnings" class="warnings"></ul>
+
+        <audio id="audio" controls preload="metadata"></audio>
+
+        <div id="result" hidden>
+          <div class="tools">
+            <div id="names" class="names"></div>
+            <label class="switch">
+              <input id="clean" type="checkbox" checked>
+              <span class="track" aria-hidden="true"></span>
+              <span>去除语气词 <small id="cleanCount" class="muted"></small></span>
+            </label>
+            <div class="downloads">
+              <a id="dlTxt" class="btn">下载 TXT</a>
+              <a id="dlSrt" class="btn ghost">SRT</a>
+              <a id="dlJson" class="btn ghost">JSON</a>
+            </div>
+          </div>
+          <div id="transcript" class="transcript"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

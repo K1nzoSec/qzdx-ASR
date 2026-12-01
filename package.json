@@ -1,0 +1,16 @@
+{
+  "name": "asr-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地网页上传 MP3，调用云端 ASR 转写中文并区分说话人",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "mock": "node --env-file-if-exists=.env server.js --provider=mock",
+    "user": "node --env-file-if-exists=.env users.js",
+    "test": "node --test"
+  }
+}
